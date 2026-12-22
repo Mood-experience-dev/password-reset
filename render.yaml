@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: password-reset
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run seed && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: RESEND_API_KEY
+        sync: false
+      - key: DEMO_EMAIL
+        sync: false
