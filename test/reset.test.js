@@ -72,3 +72,11 @@ test('rate limits requests', async (t) => {
   for (let i = 0; i < 3; i++) statuses.push((await post('forgot-password', { email: 'z@example.com' })).status);
   assert.deepEqual(statuses, [200, 200, 429]);
 });
+
+test('home page redirects to forgot password', async (t) => {
+  const app = createApp({ db: createDb(':memory:'), baseUrl: 'http://x', sendResetEmail: async () => {} });
+  const server = app.listen(0);
+  t.after(() => server.close());
+  const res = await fetch(`http://localhost:${server.address().port}/`, { redirect: 'manual' });
+  assert.equal(res.headers.get('location'), '/forgot-password');
+});

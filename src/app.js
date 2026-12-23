@@ -25,6 +25,8 @@ function createApp({ db, sendResetEmail, baseUrl, limit = 5 }) {
   });
   app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
+  app.get('/', (req, res) => res.redirect('/forgot-password'));
+
   const limiter = () => rateLimit({ windowMs: 15 * 60 * 1000, limit });
 
   async function issueReset(email) {
